@@ -12,7 +12,7 @@ OpenCore-EFI und Anleitung für das **Huawei MateBook D16 2024 (MCLF-XX, i5-1245
 | CPU | Intel Core i5-12450H (Alder Lake-H, 4 P- + 4 E-Kerne, 8 Kerne / 12 Threads, Basis 2,5 GHz) |
 | Grafik | Intel UHD Graphics (Alder Lake-P GT1, PCI-ID 8086:46A3, 48 EUs), als Tiger-Lake-GPU getarnt (device-id 9A49) |
 | Display | 16 Zoll, 1920 × 1200 (16:10) |
-| RAM | Samsung LPDDR5 (Typ K4UBE3D4AA-MGCR), verlötet. Größe: _bitte eintragen_ (8 oder 16 GB) |
+| RAM | 16 GB Samsung LPDDR5 (Typ K4UBE3D4AA-MGCR), fest verlötet, nicht erweiterbar |
 | SSD | NVMe, PCI-ID 2646:5017 (Kingston) |
 | WLAN / Bluetooth | Intel AX201 (CNVi, PCI 8086:51F0; Bluetooth am USB 8087:0026) |
 | Audio | Intel Alder-Lake-PCH-HDA (8086:51C8) mit Codec SN6140, Layout-ID 15 |
