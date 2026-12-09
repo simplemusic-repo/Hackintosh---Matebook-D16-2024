@@ -36,7 +36,8 @@ OpenCore-EFI und Anleitung für das **Huawei MateBook D16 2024 (MCLF-XX, i5-1245
 | NVMe-SSD | ✅ (NVMeFix) |
 | Akku-Anzeige | ✅ |
 | **Ruhezustand / Aufwachen** | ❌ – Display wird nicht wieder angeschaltet. Workaround: kein System-Ruhezustand, nur Display aus |
-| Minecraft (OpenGL/Vulkan) | ❌ stürzt beim Start ab |
+| Spiele mit OpenGL | ❌ funktionieren nicht |
+| Spiele mit Metal | ⚠️ funktionieren meistens |
 | HDMI, USB-C-Geschwindigkeit | nicht getestet |
 
 ## Inhalt des Repos
@@ -49,7 +50,7 @@ OpenCore-EFI und Anleitung für das **Huawei MateBook D16 2024 (MCLF-XX, i5-1245
 | `Werkzeuge/XE-Paket` | Baut aus einer fertigen Installation ein `.pkg` für die Systemdateien (offline neu installierbar) |
 | `Werkzeuge/XE-Sicherung` | Sichern/Wiederherstellen der Systemdateien |
 | `Werkzeuge/acpi-auslesen.py` | Hilfsskript zum Auslesen von ACPI-Tabellen |
-| `Werkzeuge/gltest.*` | Kleiner OpenGL-Test (Minecraft-Diagnose) |
+| `Werkzeuge/gltest.*` | Kleiner OpenGL-Test (Diagnose) |
 
 ## Schritt-für-Schritt-Anleitung
 
@@ -134,7 +135,7 @@ Rückgängig mit `90-pmset-revert.sh`.
 - **Ruhezustand:** siehe oben.
 - **Kamera in Firefox:** Wegen `amfi_get_out_of_my_way=1` erscheint die Kamera-Freigabe nicht. Workaround: den Eintrag manuell in die TCC-Datenbank schreiben; Safari funktioniert direkt.
 - **Pause von 45–60 s beim Start:** Ein USB-Stick (hier Intenso) kann mit einem Timeout (`MODE_SENSE_06`) den Start verzögern. Ohne den Stick entfällt die Pause.
-- **Minecraft:** stürzt beim Start ab (OpenGL/Vulkan über die getarnte Grafik).
+- **OpenGL-Spiele:** funktionieren nicht. Metal-Spiele laufen dagegen meistens.
 
 ## Wichtige Eckdaten der EFI
 - OpenCore **1.0.8**, SMBIOS **MacBookPro16,2**
