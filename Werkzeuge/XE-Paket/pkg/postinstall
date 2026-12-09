@@ -1,0 +1,27 @@
+#!/bin/sh
+# Laeuft als root nach dem Einspielen.
+R="${XE_ROOT:-}"
+LOG="$R/var/log/xe-irisxe-install.log"; mkdir -p "$(dirname "$LOG")" 2>/dev/null
+exec >>"$LOG" 2>&1
+echo "== postinstall $(date)"
+S="$R/Library/Application Support/XeIrisXe"
+# Shader-Compiler: der Installer soll nicht direkt nach /System schreiben; dasselbe macht install-macos.sh per ditto
+rm -rf "$R/System/Library/Caches/xe.bundle"
+mkdir -p "$R/System/Library/Caches"
+/usr/bin/ditto "$S/xe.bundle" "$R/System/Library/Caches/xe.bundle" || { echo "xe.bundle konnte nicht kopiert werden"; exit 1; }
+rm -rf "$S/xe.bundle"
+# Besitzer root:wheel (wie install-macos.sh)
+for p in "$R"/Library/Extensions/AppleIntelTGLGraphics*.kext "$R"/Library/Extensions/AppleIntelTGLGraphics*.bundle \
+         "$R"/Library/Extensions/AppleIntelGraphicsShared.bundle "$R"/Library/Extensions/HookCase.kext \
+         "$R"/Library/GPUBundles/AppleIntelTGLGraphicsMTLDriver.bundle "$R"/Library/GPUBundles/AppleIntelGraphicsShared.bundle \
+         "$R"/System/Library/Caches/xe.bundle "$S"; do
+  [ -e "$p" ] && /usr/sbin/chown -R root:wheel "$p"
+done
+# Kexts im Auxiliary Kernel Collection registrieren (wie install-macos.sh)
+if [ -z "$R" ]; then
+  /usr/bin/kmutil load -z --load-style match-only \
+    -p /Library/Extensions/AppleIntelTGLGraphics.kext -p /Library/Extensions/AppleIntelTGLGraphicsFramebuffer.kext \
+    -p /Library/Extensions/HookCase.kext 2>&1 || true
+fi
+echo "postinstall fertig"
+exit 0

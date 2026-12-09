@@ -1,0 +1,8 @@
+Iris-Xe-Beschleunigung (Huawei MateBook D16 2024, i5-12450H)
+
+Dieses Paket kopiert die FERTIG gebauten Treiberdateien in die Systemordner:
+- Apples TGL-Kexts und Bundles nach /Library/Extensions und /Library/GPUBundles
+- HookCase und den Shader-Compiler (xe.bundle) nach /System/Library/Caches
+
+Es wird nichts gebaut und nichts aus dem Internet geladen.
+Nur fuer macOS-Build @@BUILD@@. Der Boot-Kext in der EFI ist NICHT Teil dieses Pakets.

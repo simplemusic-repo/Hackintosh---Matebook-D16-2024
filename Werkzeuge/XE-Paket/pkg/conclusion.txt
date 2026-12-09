@@ -1,0 +1,9 @@
+Die Dateien sind kopiert.
+
+Noch zu tun:
+1. Falls macOS fragt: Systemeinstellungen > Datenschutz & Sicherheit > Erweiterung zulassen.
+2. Neu starten.
+3. Pruefen:  kmutil showloaded | grep NootedGreen
+
+Deinstallieren:  sudo zsh "/Library/Application Support/XeIrisXe/deinstallieren.sh"
+Protokoll: /var/log/xe-irisxe-install.log

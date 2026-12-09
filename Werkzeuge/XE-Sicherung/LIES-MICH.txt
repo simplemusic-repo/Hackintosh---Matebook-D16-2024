@@ -1,0 +1,22 @@
+SICHERUNG DER FERTIGEN IRIS-XE-INSTALLATION (ohne Internet wiederherstellbar)
+
+Zweck: Falls GitHub-Konten verschwinden, bleibt dir der FERTIG GEBAUTE und installierte Zustand - ohne dass du etwas bauen musst.
+
+1) SICHERN  (auf dem System, auf dem die Beschleunigung laeuft)
+     zsh sichern.sh
+   -> legt ~/XE-Sicherung-<Datum> an mit:
+        system/                 die 11 Teile aus /Library/Extensions, /Library/GPUBundles, /System/Library/Caches/xe.bundle
+        EFI-Kext/               der gebaute NootedGreen.kext (gehoert in die EFI)
+        pruefsummen.sha256      SHA-256 aller Dateien (Manipulations-/Beschaedigungsschutz)
+        info.txt, pmset.txt     macOS-Build, Modell, Energieeinstellungen
+        wiederherstellen.sh     die Wiederherstellung, selbst im Ordner enthalten
+   Optional:  zsh sichern.sh --efi /Volumes/EFI/EFI   (sichert zusaetzlich deinen EFI-Ordner)
+   Danach den ganzen Ordner auf eine externe Platte und an einen zweiten Ort kopieren.
+
+2) WIEDERHERSTELLEN  (auf dem gleichen macOS-Build 25G241)
+     zsh ~/Pfad/XE-Sicherung-<Datum>/wiederherstellen.sh
+   Prueft die Pruefsummen, fragt nach, ersetzt die Teile (root:wheel), registriert die Kexts. Dann neu starten.
+   Nur pruefen:  zsh wiederherstellen.sh --nur-pruefen
+
+Grenzen: Die Dateien sind an macOS 26.7.1 (Build 25G241) gebunden. Nach einem macOS-Update passen sie evtl. nicht mehr -
+dann braucht es wieder das Offline-Bauen (XE-Offline-Setup.zip), das dafuer auch ohne Internet funktioniert.

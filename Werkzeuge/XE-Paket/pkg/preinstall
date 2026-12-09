@@ -1,0 +1,18 @@
+#!/bin/sh
+# Laeuft als root vor dem Einspielen.
+R="${XE_ROOT:-}"
+LOG="$R/var/log/xe-irisxe-install.log"; mkdir -p "$(dirname "$LOG")" 2>/dev/null
+exec >>"$LOG" 2>&1
+echo "== preinstall $(date)"
+[ "$(uname -m)" = "x86_64" ] || { echo "Kein Intel-Mac"; exit 1; }
+BUILD="$(sw_vers -buildVersion 2>/dev/null)"
+if [ "$BUILD" != "@@BUILD@@" ] && [ ! -e "$R/var/tmp/XE_FORCE" ]; then
+  echo "macOS-Build $BUILD passt nicht (erwartet @@BUILD@@)"; exit 1
+fi
+# alte Fassung entfernen, damit nichts vermischt wird (wie install-macos.sh: erst loeschen, dann kopieren)
+for k in AppleIntelTGLGraphics.kext AppleIntelTGLGraphicsFramebuffer.kext AppleIntelTGLGraphicsMTLDriver.bundle \
+         AppleIntelTGLGraphicsGLDriver.bundle AppleIntelTGLGraphicsVADriver.bundle AppleIntelTGLGraphicsVAME.bundle \
+         AppleIntelGraphicsShared.bundle HookCase.kext; do rm -rf "$R/Library/Extensions/$k"; done
+rm -rf "$R/Library/GPUBundles/AppleIntelTGLGraphicsMTLDriver.bundle" "$R/Library/GPUBundles/AppleIntelGraphicsShared.bundle"
+rm -rf "$R/Library/Application Support/XeIrisXe"
+exit 0

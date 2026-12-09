@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<installer-gui-script minSpecVersion="2">
+    <title>Iris-Xe-Beschleunigung (@@BUILD@@)</title>
+    <organization>local.xe</organization>
+    <options customize="never" require-scripts="true" hostArchitectures="x86_64" rootVolumeOnly="true"/>
+    <welcome file="welcome.txt"/>
+    <conclusion file="conclusion.txt"/>
+    <installation-check script="xe_check()"/>
+    <script><![CDATA[
+    function xe_check() {
+        if (system.files.fileExistsAtPath('/var/tmp/XE_FORCE')) { return true; }
+        if (system.version.ProductBuildVersion != '@@BUILD@@') {
+            my.result.title = 'Falsche macOS-Version';
+            my.result.message = 'Dieses Paket gehoert zu macOS-Build @@BUILD@@. Hier laeuft ' + system.version.ProductBuildVersion + '.';
+            my.result.type = 'Fatal';
+            return false;
+        }
+        return true;
+    }
+    ]]></script>
+    <choices-outline><line choice="default"><line choice="de.xe.irisxe.accel"/></line></choices-outline>
+    <choice id="default"/>
+    <choice id="de.xe.irisxe.accel" visible="false"><pkg-ref id="de.xe.irisxe.accel"/></choice>
+    <pkg-ref id="de.xe.irisxe.accel" version="@@VERSION@@" onConclusion="RequireRestart">component.pkg</pkg-ref>
+</installer-gui-script>

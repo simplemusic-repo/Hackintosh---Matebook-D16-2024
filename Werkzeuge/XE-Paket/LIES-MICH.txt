@@ -1,0 +1,19 @@
+PAKETERSTELLER: aus der fertigen Iris-Xe-Installation ein .pkg machen (nur kopieren, nichts bauen, kein Internet, keine EFI)
+
+EINMAL auf deinem laufenden Mac (dort, wo die Beschleunigung schon funktioniert):
+    zsh pkg-erstellen.sh
+  -> erzeugt ~/XE-IrisXe-<Build>.pkg (z.B. XE-IrisXe-25G241.pkg) aus den 11 installierten Teilen.
+  Alternativ aus einer Sicherung von sichern.sh:   zsh pkg-erstellen.sh --quelle ~/XE-Sicherung-<Datum>/system
+
+SPAETER installieren (gleicher macOS-Build):
+    Doppelklick auf die .pkg   (blockt macOS: Rechtsklick > Oeffnen)
+    oder:  sudo installer -pkg ~/XE-IrisXe-25G241.pkg -target /
+  Das Paket prueft den Build, entfernt alte Iris-Xe-Teile, kopiert die Dateien, legt xe.bundle nach
+  /System/Library/Caches, setzt root:wheel, registriert die Kexts und verlangt einen Neustart.
+
+Kontrolle der fertigen .pkg:   pkgutil --expand-full ~/XE-IrisXe-25G241.pkg /tmp/xe-pkg-check ; ls /tmp/xe-pkg-check/*/Payload/Library
+Deinstallieren:                sudo zsh "/Library/Application Support/XeIrisXe/deinstallieren.sh"
+Protokoll der Installation:    /var/log/xe-irisxe-install.log
+Anderer macOS-Build trotzdem erzwingen:   sudo touch /var/tmp/XE_FORCE   (auf eigenes Risiko)
+
+Nicht im Paket: die EFI und der Boot-Kext NootedGreen.kext (die kopierst du selbst).
