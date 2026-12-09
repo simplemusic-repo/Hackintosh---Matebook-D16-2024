@@ -2,6 +2,8 @@
 
 OpenCore-EFI und Anleitung für das **Huawei MateBook D16 2024 (MCLF-XX, i5-12450H, Intel UHD/Iris-Xe-Grafik)** unter **macOS Tahoe 26.7.1 (Build 25G241)**, inklusive echter **Grafikbeschleunigung (Metal)** über NootedGreen.
 
+> ℹ️ **Diese EFI ist ausschließlich für macOS Tahoe 26.7.1 (Build 25G241) gedacht.** Für andere macOS-Versionen (z. B. Sequoia oder Sonoma) ist sie nicht getestet und funktioniert so nicht.
+
 > ⚠️ Hackintosh ist inoffiziell. Alles hier geschieht auf eigene Verantwortung. Mach vorher ein Backup und halte einen Boot-Stick mit funktionierender EFI bereit.
 
 ## Hardware
@@ -44,7 +46,7 @@ OpenCore-EFI und Anleitung für das **Huawei MateBook D16 2024 (MCLF-XX, i5-1245
 
 | Ordner | Inhalt |
 |---|---|
-| `EFI-Beispiel/EFI` | Fertige OpenCore-1.0.8-EFI (ohne persönliche Seriennummern) |
+| `EFI-Beispiel/EFI` | Fertige OpenCore-1.0.8-EFI für macOS Tahoe 26.7.1 (ohne persönliche Seriennummern) |
 | `docs/` | Quelltexte der selbstgeschriebenen SSDTs (`SSDT-TPDX.dsl`, `SSDT-HWFN.dsl`) |
 | `Werkzeuge/Ruhezustand` | Skripte für „Display aus statt Ruhezustand“ |
 | `Werkzeuge/XE-Paket` | Baut aus einer fertigen Installation ein `.pkg` für die Systemdateien (offline neu installierbar) |
