@@ -61,7 +61,7 @@ Die EFI ist fertig: Nach der Installation von macOS musst du nur noch das Paket 
 | `Werkzeuge/acpi-auslesen.py` | Hilfsskript zum Auslesen von ACPI-Tabellen |
 | `Werkzeuge/gltest.*` | Kleiner OpenGL-Test (Diagnose) |
 
-Die frühere Version dieses Repos mit NootedGreen (macOS 26.7.1, Nacharbeit mit Xcode) liegt unter dem Tag [`v1-nootedgreen`](../../tree/v1-nootedgreen).
+Die frühere Version dieses Repos mit NootedGreen (macOS 26.7.1, Nacharbeit mit Xcode) liegt im Zweig [`v1-nootedgreen`](../../tree/v1-nootedgreen).
 
 ## Schritt-für-Schritt-Anleitung
 
