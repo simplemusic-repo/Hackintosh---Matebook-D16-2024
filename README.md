@@ -1,8 +1,10 @@
-# Hackintosh – Huawei MateBook D16 2024 (i5-12450H) mit macOS Tahoe 26.7.1
+# Hackintosh – Huawei MateBook D16 2024 (i5-12450H) mit macOS Tahoe
 
-OpenCore-EFI und Anleitung für das **Huawei MateBook D16 2024 (MCLF-XX, i5-12450H, Intel UHD/Iris-Xe-Grafik)** unter **macOS Tahoe 26.7.1 (Build 25G241)**, inklusive echter **Grafikbeschleunigung (Metal)** über NootedGreen.
+OpenCore-EFI und Anleitung für das **Huawei MateBook D16 2024 (MCLF-XX, i5-12450H, Intel-UHD-Grafik)** unter **macOS Tahoe 26.7.5**, mit Grafikbeschleunigung über **WhateverXe** und funktionierendem **Ruhezustand** über **S0ixStandby**.
 
-> ℹ️ **Diese EFI ist ausschließlich für macOS Tahoe 26.7.1 (Build 25G241) gedacht.** Für andere macOS-Versionen (z. B. Sequoia oder Sonoma) ist sie nicht getestet und funktioniert so nicht.
+Die EFI ist fertig: Nach der Installation von macOS musst du nur noch das Paket **WhateverXe Graphics** installieren und einmal das Skript `Nach der Installation.command` ausführen. Kein Xcode, kein Selberbauen.
+
+> ℹ️ Getestet mit macOS Tahoe **26.7.4 und 26.7.5**. Andere Versionen sind nicht getestet.
 
 > ⚠️ Hackintosh ist inoffiziell. Alles hier geschieht auf eigene Verantwortung. Mach vorher ein Backup und halte einen Boot-Stick mit funktionierender EFI bereit.
 
@@ -10,145 +12,141 @@ OpenCore-EFI und Anleitung für das **Huawei MateBook D16 2024 (MCLF-XX, i5-1245
 
 | Bereich | Verbaut |
 |---|---|
-| Gerät | Huawei MateBook D16 2024, Modell MCLF-XX (Board MCLF-XX-PCB), BIOS 1.08 (Stand 01/2024) |
-| CPU | Intel Core i5-12450H (Alder Lake-H, 4 P- + 4 E-Kerne, 8 Kerne / 12 Threads, Basis 2,5 GHz) |
-| Grafik | Intel UHD Graphics (Alder Lake-P GT1, PCI-ID 8086:46A3, 48 EUs), als Tiger-Lake-GPU getarnt (device-id 9A49) |
+| Gerät | Huawei MateBook D16 2024, Modell MCLF-XX (Board MCLF-XX-PCB), BIOS 1.08 |
+| CPU | Intel Core i5-12450H (Alder Lake-H, 4 P- + 4 E-Kerne, 8 Kerne / 12 Threads) |
+| Grafik | Intel UHD Graphics (Alder Lake-P GT1, PCI-ID 8086:46A3) |
 | Display | 16 Zoll, 1920 × 1200 (16:10) |
-| RAM | 16 GB Samsung LPDDR5 (Typ K4UBE3D4AA-MGCR), fest verlötet, nicht erweiterbar |
+| RAM | 16 GB LPDDR5, fest verlötet |
 | SSD | NVMe, PCI-ID 2646:5017 (Kingston) |
 | WLAN / Bluetooth | Intel AX201 (CNVi, PCI 8086:51F0; Bluetooth am USB 8087:0026) |
 | Audio | Intel Alder-Lake-PCH-HDA (8086:51C8) mit Codec SN6140, Layout-ID 15 |
-| Touchpad | I²C-HID (Typ wird von der DSDT über TPDT gewählt, z. B. ELAN/Goodix/FocalTech) |
-| Kamera | HD-Webcam am internen USB-Port HS07 |
-| Tastatur | PS/2 (VoodooPS2) mit Huawei-Fn-Tasten |
+| Touchpad | I²C-HID am Controller I2C0 |
+| Tastatur | PS/2 (VoodooPS2) |
 
 ## Was funktioniert
 
 | Funktion | Status |
 |---|---|
-| Grafikbeschleunigung (Metal, Desktop, Safari, Firefox, YouTube) | ✅ |
-| Display, Helligkeit | ✅ |
-| Audio (Lautsprecher, Kopfhörer) | ✅ |
-| WLAN | ✅ (AirportItlwm) |
-| Bluetooth | ✅ (Intel-Firmware-Kexts) |
-| Touchpad inkl. Gesten | ✅ (VoodooI2C + SSDT-TPDX) |
-| Tastatur, Fn-Tasten | ✅ (Fn-Sperre mit Fn+Esc beachten) |
-| USB-Ports links/rechts/USB-C | ✅ (eigene USB-Map) |
-| Kamera | ✅ in Safari; in Firefox siehe „Bekannte Probleme“ |
-| NVMe-SSD | ✅ (NVMeFix) |
+| Grafikbeschleunigung (Metal) | ✅ WhateverXe + WhateverXe Graphics |
+| Display, Helligkeit, Helligkeitstasten | ✅ |
+| Anmeldefenster ohne Grafikfehler | ✅ nach `Login-Bild reparieren.command` |
+| Audio (Lautsprecher, Kopfhörer) | ✅ AppleALC + SimpleHDA |
+| WLAN | ✅ |
+| Bluetooth | ✅ |
+| Touchpad inkl. Gesten | ✅ VoodooI2C im Polling-Modus |
+| Tastatur | ✅ |
+| USB | ✅ eigene USB-Map |
+| NVMe-SSD | ✅ |
 | Akku-Anzeige | ✅ |
-| **Ruhezustand / Aufwachen** | ❌ – Display wird nicht wieder angeschaltet. Workaround: kein System-Ruhezustand, nur Display aus |
-| Spiele mit OpenGL | ❌ funktionieren nicht |
-| Spiele mit Metal | ⚠️ funktionieren meistens |
-| HDMI, USB-C-Geschwindigkeit | nicht getestet |
+| **Ruhezustand / Aufwachen** | ✅ auch nach Stunden, am Akku und am Netzteil. Wecken mit Einschaltknopf, Leertaste oder Aufklappen |
+| Herunterfahren / Neustart | ✅ |
+| Startbild | Apfel-Logo statt Text, im Bootmenü nur startfähige Laufwerke |
+
+## Bekannte Einschränkungen
+
+- **Stromverbrauch im Ruhezustand:** etwa 2–3 % Akku pro Stunde. Der Prozessor erreicht im Schlaf noch nicht seinen tiefsten Zustand (PC10). Über Nacht also lieber ans Netzteil hängen oder ausschalten.
+- **Touchpad weckt nicht.** Zum Wecken Einschaltknopf, Leertaste oder Deckel nehmen.
+- **Externe USB-Geräte wecken nicht.** Das ist Absicht: Sonst weckt der USB-C-Ladeanschluss das Notebook am Netzteil ständig, und es bleibt irgendwann hängen (siehe `SSDT-GPRW`).
+- **Touchpad bleibt im Polling-Modus.** Ohne `-vi2c-force-polling` ruckelt es, mit dem GPIO-Interrupt-Modus geht es gar nicht.
+- **Lange Pause beim Start** mit eingestecktem USB-Stick: Manche Sticks lösen einen Timeout (`MODE_SENSE_06`) aus. Ohne Stick ist die Pause weg.
 
 ## Inhalt des Repos
 
 | Ordner | Inhalt |
 |---|---|
-| `EFI-Beispiel/EFI` | Fertige OpenCore-1.0.8-EFI für macOS Tahoe 26.7.1 (ohne persönliche Seriennummern) |
-| `docs/` | Quelltexte der selbstgeschriebenen SSDTs (`SSDT-TPDX.dsl`, `SSDT-HWFN.dsl`) |
-| `Werkzeuge/Ruhezustand` | Skripte für „Display aus statt Ruhezustand“ |
-| `Werkzeuge/XE-Paket` | Baut aus einer fertigen Installation ein `.pkg` für die Systemdateien (offline neu installierbar) |
-| `Werkzeuge/XE-Sicherung` | Sichern/Wiederherstellen der Systemdateien |
+| `EFI-Beispiel/EFI` | Fertige OpenCore-EFI (ohne Seriennummern, siehe Schritt 2) |
+| `Skripte/` | Doppelklick-Skripte für nach der Installation |
+| `docs/` | Quelltexte von `SSDT-TPDX` (Touchpad) und `SSDT-GPRW` (kein Wecken durch USB) |
+| `Werkzeuge/TPSleepFix` | Quelltext und Bauskript von `TPSleepFix.kext` |
 | `Werkzeuge/acpi-auslesen.py` | Hilfsskript zum Auslesen von ACPI-Tabellen |
 | `Werkzeuge/gltest.*` | Kleiner OpenGL-Test (Diagnose) |
 
+Die frühere Version dieses Repos mit NootedGreen (macOS 26.7.1, Nacharbeit mit Xcode) liegt unter dem Tag [`v1-nootedgreen`](../../tree/v1-nootedgreen).
+
 ## Schritt-für-Schritt-Anleitung
 
-### 0. Vorbereitung
-1. Aktuelles BIOS verwenden (hier 1.08). Im BIOS: Secure Boot **aus**; falls vorhanden Fast Boot aus, VT-d/DMAR-Probleme beachten (die EFI bringt dafür bereits Einstellungen mit).
-2. Einen macOS-Tahoe-Installationsstick erstellen (z. B. mit `createinstallmedia`) und die EFI aus `EFI-Beispiel/EFI` auf dessen EFI-Partition legen.
-3. Installiere macOS Tahoe. Während der Installation startet der Rechner mehrfach neu – jedes Mal wieder vom Stick bzw. von der installierten Platte über OpenCore booten.
+### 1. Vorbereitung
+1. Im BIOS **Secure Boot ausschalten**.
+2. Einen macOS-Tahoe-Installationsstick erstellen (z. B. mit `createinstallmedia`).
+3. Den Ordner `EFI` aus `EFI-Beispiel` auf die EFI-Partition des Sticks kopieren.
 
-### 1. Eigene SMBIOS-Daten erzeugen (wichtig!)
-In `config.plist` stehen unter `PlatformInfo → Generic` bewusst nur Platzhalter. Erzeuge eigene Werte (SMBIOS **MacBookPro16,2**) mit [GenSMBIOS](https://github.com/corpnewt/GenSMBIOS) oder `macserial` und trage ein:
+### 2. Eigene Seriennummern eintragen (wichtig!)
+In `EFI/OC/config.plist` stehen unter `PlatformInfo → Generic` nur Platzhalter. Erzeuge eigene Werte für **MacBookPro16,2** mit [GenSMBIOS](https://github.com/corpnewt/GenSMBIOS) und trage sie ein:
 - `SystemSerialNumber`
 - `MLB`
 - `SystemUUID`
 - `ROM` (z. B. die MAC-Adresse deines WLANs)
 
-Benutze **nie** die Platzhalter oder fremde Seriennummern.
+Benutze **nie** die Platzhalter oder fremde Seriennummern. Lade deine eigene `config.plist` mit echten Werten auch nicht öffentlich hoch.
 
-### 2. EFI in die EFI-Partition
-Kopiere den Ordner `EFI` auf die EFI-Partition der Boot-SSD (oder des Sticks). Danach im BIOS-Bootmenü OpenCore wählen.
+### 3. macOS installieren
+Vom Stick starten und macOS installieren. Während der Installation startet der Rechner mehrfach neu, jedes Mal wieder über OpenCore starten. Danach die EFI vom Stick auf die EFI-Partition der SSD kopieren.
 
-> Der Ordner `Kexts/NootedGreen.kext` ist ein eigener Build mit Huawei-Patch (siehe Schritt 5). Bis du ihn selbst gebaut hast, kannst du die mitgelieferte Version nutzen.
+### 4. WhateverXe Graphics installieren
+Für die Grafikbeschleunigung braucht macOS zusätzlich das Paket **WhateverXe Graphics** von [b00t0x/WhateverXe-Graphics](https://github.com/b00t0x/WhateverXe-Graphics/releases).
 
-### 3. Grundinstallation prüfen
-Nach dem ersten Start sollten Display, Tastatur, WLAN und Audio da sein; die Grafik läuft noch ohne Beschleunigung. Boot-Argumente sind schon in der `config.plist` gesetzt (u. a. `-ngreentglwithgfx ngreen-eu=48 ngreen-l3=6 amfi_get_out_of_my_way=1 alcid=15 shda-lang=de -btlfxboardid`). Wenn du den Startvorgang sehen willst, setze `-v` vor die Argumente.
+> ⚠️ Nimm **Version 0.4.5**. Sie passt zur `WhateverXe.kext` 0.8.6 in dieser EFI. Mit 0.4.6 gibt es Grafikfehler.
 
-### 4. Entwicklerwerkzeuge installieren
-```
-xcode-select --install
-```
+Paket installieren, dann neu starten.
 
-### 5. Grafikbeschleunigung (NootedGreen) einrichten
-Die Beschleunigung nutzt den Fork von dssoftx plus einen Huawei-Patch. Alle Schritte im Terminal:
+### 5. Skripte ausführen
+Im Ordner `Skripte` liegen Doppelklick-Skripte. Beim ersten Mal blockt macOS sie eventuell: Rechtsklick → Öffnen.
 
-```
-git clone https://github.com/dssoftx/Hackintosh-X1Carbon-G11-IrisXe-Tahoe.git ~/xe
-cd ~/xe
-git checkout c4cc862a8959741f360044a60a6022508a983511
-curl -LO https://raw.githubusercontent.com/olaf11071107/Hackintosh-Huawei-Matebook-D16-2024-iGPU-i5-13th-Gen/main/patches/nootedgreen-huawei.diff
-git apply nootedgreen-huawei.diff
-zsh install.sh
-```
-Der Build dauert einige Minuten; das Passwort wird einmal abgefragt. Am Ende liegt `~/xe/build/NootedGreen.kext`. Kopiere diese Datei nach `EFI/OC/Kexts/NootedGreen.kext` (alte vorher sichern) und starte neu.
+| Skript | Wozu |
+|---|---|
+| `Nach der Installation.command` | **Einmal ausführen.** Stellt die Energieeinstellungen so ein, dass der Ruhezustand zuverlässig funktioniert (Bildschirm und System schlafen gleichzeitig: Akku 2 Min., Netzteil 5 Min.), und erlaubt dem Anmeldefenster dein Hintergrundbild. Prüft außerdem die Version von WhateverXe Graphics. |
+| `Login-Bild reparieren.command` | Falls das Anmeldefenster wieder Streifen zeigt, z. B. nach einem macOS-Update. |
+| `Ruhezustand aus.command` | Schaltet den System-Ruhezustand ab, nur der Bildschirm geht noch aus. |
+| `Ruhezustand wieder an.command` | Macht das wieder rückgängig. |
+| `Schlaf-Diagnose.command` | Nach einem Ruhezustand ausführen. Speichert die Messwerte von S0ixStandby als `s0ix.txt` auf dem Schreibtisch (für Fehlersuche). |
 
-Prüfen:
-```
-kmutil showloaded | grep NootedGreen
-system_profiler SPDisplaysDataType | grep Metal
-```
+Wichtig für den Ruhezustand: `displaysleep` und `sleep` müssen **gleich** sein. Geht der Bildschirm früher aus als das System einschläft, wacht das Notebook danach nicht mehr auf.
 
-### 6. Audio
-`AppleALC` (mit Patch für den SN6140-Codec, `alcid=15`) und `SimpleHDA` sind in der EFI. Für eine deutsche Oberfläche im Audio-Setup `shda-lang=de` (steht bereits in den Boot-Args). Optional: das SimpleHDA-HAL-Paket installieren.
+## Technische Details
 
-### 7. Bluetooth
-Es werden `IntelBluetoothFirmware`, `IntelBTPatcher` und `BlueToolFixup` verwendet. Wichtig sind das Boot-Argument `-btlfxboardid` und die NVRAM-Einträge `bluetoothExternalDongleFailed` und `bluetoothInternalControllerInfo` in der `config.plist`. **Kein** `IntelBluetoothInjector` verwenden.
+### Grafik
+- `WhateverXe.kext` **0.8.6** (Fork von [brandonedley](https://github.com/brandonedley/WhateverXe), Zweig mit S0ix-Unterstützung)
+- Boot-Argumente: `-allow3d -igfxdvmt -disablegfxfirmware igfxonln=1 -wex-s0-csb-resync -wex-d13-dc9-pwroff`
+- **Login-Glitch:** Das Anmeldefenster darf `/var/db/Wallpapers` normalerweise nicht lesen und zeigt dann Apples Standardbild, das mit WhateverXe Streifen bekommt. Die Lösung (steckt in den Skripten):
+  ```
+  sudo chmod -R +a "_securityagent allow read,execute,readattr,readextattr,readsecurity,file_inherit,directory_inherit" /var/db/Wallpapers
+  ```
 
-### 8. Touchpad
-- `VoodooI2C` + `VoodooI2CHID` mit Boot-Arg `-vi2c-force-polling`.
-- `SSDT-TPDX.aml` bildet eine `PNP0C50`-Brücke zum nativen Touchpad `TPD0` der DSDT. Dadurch wird der richtige Touchpad-Typ/die richtige I²C-Adresse automatisch genutzt (Quelltext: `docs/SSDT-TPDX.dsl`).
+### Ruhezustand (S0ix / Deep Idle)
+- `S0ixStandby.kext` **0.10.8** von [labrouss](https://github.com/labrouss/S0ixStandby) mit `DeepIdleInputWake.kext`, `SSDT-DEEPIDLE` und `SSDT-LIDWAKE`
+- Boot-Argumente:
+  - `-s0ixgpureset`: Grafik nach dem Aufwachen zurücksetzen. Ohne das wacht er nach längerem Schlaf nicht auf.
+  - `-s0ixpwrbtnwake -s0ixwifipm -s0ixlpssd3`: Wecken per Einschaltknopf, WLAN und Touchpad-Controller schlafen
+  - `-s0ixacnortc`: am Netzteil keine Wartungs-Weckvorgänge
+  - `-s0ixhdapm s0ixhdapg=0`: Audio schläft
+  - `-s0ixd3 s0ixd3skip=02.0,14.2,16.0,1f.3`: Chip-Funktionen ohne macOS-Treiber schlafen (Grafik, ME, Shared SRAM und Audio ausgenommen)
+- **`SSDT-GPRW`** + ACPI-Umbenennung `GPRW → XGPR`: USB und der USB-C-Anschluss (`XDCI`) dürfen nicht wecken. Ohne das weckt der Ladeanschluss das Notebook am Netzteil fast jede Minute, und nach einigen Stunden bleibt es beim Wiedereinschlafen hängen.
+- **`TPSleepFix.kext`** (eigener, kleiner Lilu-Plugin, Quelltext in `Werkzeuge/TPSleepFix`): VoodooI2C bekommt bei S0ix den Schlafbefehl nicht. TPSleepFix hält deshalb das Touchpad-Polling vor dem Einschlafen an und startet es nach dem Aufwachen wieder. Abschalten mit Boot-Argument `-tpsfoff`.
 
-### 9. USB-Map
-`UTBMap.kext` gibt diese Ports frei: HS01 (links), HS02 (rechts), HS04 (USB-C), SS01–SS03; HS07 (Kamera) und HS10 (Bluetooth) sind als intern markiert. Ändert sich deine Hardware, erstelle die Map mit [USBToolBox](https://github.com/USBToolBox/tool) neu.
+### CPU
+- `Cpuid1Data` `E5060700 00008000 00000000 00000000`, `Cpuid1Mask` `FFFFFFFF 0000FF00 00000000 00000000` (Ice-Lake-Kennung plus fester Wert für die Thread-Zahl). **Ohne den Zusatz bleibt der Start hängen** (bei `EXITBS:START` bzw. Apfel ohne Ladebalken).
+- `CpuTopologyRebuild.kext` + `ctrsmt=full` für die Hybrid-Kerne
 
-### 10. Fn-Tasten
-`SSDT-HWFN.aml` plus die ACPI-Umbenennungen `_Q0A/_Q0B/_Q0D/_Q0E/_Q0F` aktivieren die Huawei-Sondertasten. Ist die Taste ohne Wirkung: **Fn+Esc** schaltet die Fn-Sperre um.
+### Touchpad
+- `VoodooI2C` 2.9.1 + `VoodooI2CHID` mit `-vi2c-force-polling`
+- `SSDT-TPDX` bildet eine `PNP0C50`-Brücke zum nativen Touchpad `TPD0` der DSDT (Quelltext: `docs/SSDT-TPDX.dsl`)
 
-> Den „Fake-EC“ (`ACID0001`) in `SSDT-EC-USBX` nicht entfernen – ohne ihn startet das Gerät nicht.
+### Audio und Bluetooth
+- `AppleALC` 1.9.6 (gepatcht für SN6140) + `SimpleHDA`, Boot-Argumente `alcid=15 shda-lang=de`, `hda-gfx` in den Device-Properties
+- `IntelBluetoothFirmware`, `IntelBTPatcher` 2.5.3, `BlueToolFixup` 2.7.2, Boot-Argument `-btlfxboardid`
 
-### 11. Ruhezustand abschalten (Workaround)
-Das Aufwachen aus dem Ruhezustand funktioniert nicht (die Grafik schaltet das Display nicht wieder ein). Daher:
-```
-cd Werkzeuge/Ruhezustand
-sudo zsh 10-pmset-safe.sh      # System-Ruhezustand aus
-zsh install-xe-lid.sh          # Deckel zu = nur Display aus
-```
-Rückgängig mit `90-pmset-revert.sh`.
+### Bootmenü
+- Kein `-v`, Apfel-Logo statt Text
+- `EFI/BOOT/.contentVisibility` mit `Disabled` blendet den EFI-Eintrag aus. Andere startfähige Laufwerke (z. B. Windows) bleiben sichtbar.
 
-### 12. Offline-Sicherung (optional)
-- `Werkzeuge/XE-Sicherung/sichern.sh` sichert die installierten Systemdateien, `wiederherstellen.sh` spielt sie zurück.
-- `Werkzeuge/XE-Paket/pkg-erstellen.sh` erzeugt aus einer funktionierenden Installation ein `.pkg`, das die fertigen Dateien ohne Internet in die Systemordner kopiert (die EFI ist nicht enthalten).
-
-## Bekannte Probleme
-- **Ruhezustand:** siehe oben.
-- **Kamera in Firefox:** Wegen `amfi_get_out_of_my_way=1` erscheint die Kamera-Freigabe nicht. Workaround: den Eintrag manuell in die TCC-Datenbank schreiben; Safari funktioniert direkt.
-- **Pause von 45–60 s beim Start:** Ein USB-Stick (hier Intenso) kann mit einem Timeout (`MODE_SENSE_06`) den Start verzögern. Ohne den Stick entfällt die Pause.
-- **OpenGL-Spiele:** funktionieren nicht. Metal-Spiele laufen dagegen meistens.
-
-## Wichtige Eckdaten der EFI
-- OpenCore **1.0.8**, SMBIOS **MacBookPro16,2**
-- Kexts: Lilu 1.7.3, VirtualSMC 1.3.9 (+SMCBatteryManager/SMCProcessor), WhateverGreen, ECEnabler, VoodooPS2Controller 2.3.8, USBToolBox 1.2.0 + UTBMap, NootedGreen (eigener Build), AirportItlwm 2.4.0, NVMeFix 1.1.3, VoodooI2C + VoodooI2CHID, AppleALC 1.9.6 (gepatcht), SimpleHDA 1.0.0, IntelBluetoothFirmware, IntelBTPatcher 2.5.3, BlueToolFixup 2.7.2
-- ACPI: SSDT-PLUG-ALT, SSDT-RTCAWAC, SSDT-EC-USBX, SSDT-XOSI (+ `_OSI`→`XOSI`-Umbenennung), SSDT-PNLF, SSDT-TPDX, SSDT-HWFN, SSDT-GPRW
+### Weitere Kexts
+Lilu 1.7.3, VirtualSMC 1.3.9 (+ SMCBatteryManager, SMCProcessor, SMCSuperIO, SMCLightSensor), ECEnabler, BrightnessKeys, RestrictEvents, AMFIPass, ForbiddenItlwm (WLAN), NVMeFix 1.1.4, VoodooPS2Controller 2.3.8, USBToolBox + UTBMap
 
 ## Danksagung
-- [dssoftx – Hackintosh-X1Carbon-G11-IrisXe-Tahoe](https://github.com/dssoftx/Hackintosh-X1Carbon-G11-IrisXe-Tahoe) (NootedGreen-Fork)
-- [sgiammori/NootedGreen](https://github.com/sgiammori/NootedGreen)
-- [olaf11071107 – Hackintosh Huawei MateBook D16 2024](https://github.com/olaf11071107/Hackintosh-Huawei-Matebook-D16-2024-iGPU-i5-13th-Gen) (Huawei-Patch)
+- [b00t0x/WhateverXe](https://github.com/b00t0x/WhateverXe) und [WhateverXe-Graphics](https://github.com/b00t0x/WhateverXe-Graphics), [brandonedley/WhateverXe](https://github.com/brandonedley/WhateverXe) (S0ix-Zweig)
+- [labrouss/S0ixStandby](https://github.com/labrouss/S0ixStandby)
+- [alessandroamodei90-code/Hackintosh-Tahoe-Matebook-D16-2024](https://github.com/alessandroamodei90-code/Hackintosh-Tahoe-Matebook-D16-2024) (Hinweise zum Ruhezustand und zum Login-Bild auf demselben Modell)
 - OpenCore, Acidanthera, VoodooI2C, USBToolBox, OpenIntelWireless, SimpleHDA
 
 ## Hinweis zu Rechten
-Dieses Repo enthält keine Apple-Treiberdateien. Die Anleitung lädt sie über die oben genannten Projekte. Die enthaltenen Kexts stammen von ihren jeweiligen Projekten und stehen unter deren Lizenzen.
+Dieses Repo enthält keine Apple-Dateien. Die enthaltenen Kexts stammen von ihren jeweiligen Projekten und stehen unter deren Lizenzen.
