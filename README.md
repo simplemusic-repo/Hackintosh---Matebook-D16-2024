@@ -82,12 +82,31 @@ Benutze **nie** die Platzhalter oder fremde Seriennummern. Lade deine eigene `co
 ### 3. macOS installieren
 Vom Stick starten und macOS installieren. Während der Installation startet der Rechner mehrfach neu, jedes Mal wieder über OpenCore starten. Danach die EFI vom Stick auf die EFI-Partition der SSD kopieren.
 
-### 4. WhateverXe Graphics installieren
-Für die Grafikbeschleunigung braucht macOS zusätzlich das Paket **WhateverXe Graphics** von [b00t0x/WhateverXe-Graphics](https://github.com/b00t0x/WhateverXe-Graphics/releases).
+### 4. WhateverXe Graphics installieren (Grafikbeschleunigung)
+Nach der Installation läuft macOS zunächst **ohne Grafikbeschleunigung**: Fenster und Animationen ruckeln, das ist normal. Die Beschleunigung kommt erst mit dem Paket **WhateverXe Graphics**. Es installiert die Grafiktreiber unter `/Library`, an den Systemdateien und an der EFI ändert es nichts.
 
-> ⚠️ Nimm **Version 0.4.5**. Sie passt zur `WhateverXe.kext` 0.8.6 in dieser EFI. Mit 0.4.6 gibt es Grafikfehler.
+> ⚠️ Nimm **Version 0.4.5**, nicht die neueste. Sie passt zur `WhateverXe.kext` 0.8.6 in dieser EFI. Mit 0.4.6 gibt es Grafikfehler.
 
-Paket installieren, dann neu starten.
+1. Auf der Release-Seite [WhateverXe Graphics v0.4.5](https://github.com/b00t0x/WhateverXe-Graphics/releases/tag/v0.4.5) die Datei `WhateverXe-Graphics-0.4.5.pkg` herunterladen.
+2. Das Paket öffnen. Es ist nicht von Apple signiert, deshalb blockt macOS den Doppelklick: **Rechtsklick → Öffnen**, oder unter Systemeinstellungen → Datenschutz & Sicherheit „Trotzdem öffnen“ klicken.
+3. Installation durchlaufen lassen und das Passwort eingeben. Erst neu starten, wenn die Installation erfolgreich abgeschlossen ist.
+4. **Neu starten.**
+5. Prüfen, ob es geklappt hat:
+   ```
+   pkgutil --pkg-info org.b00t0x.WhateverXe.Tahoe
+   system_profiler SPDisplaysDataType | grep -i metal
+   ```
+   Die erste Zeile muss `version: 0.4.5` zeigen, die zweite eine Metal-Unterstützung. Das Skript `Nach der Installation.command` prüft die Version ebenfalls.
+
+**Falls schon eine andere Version installiert ist** (z. B. 0.4.6):
+1. Das `uninstall.sh` aus dem [WhateverXe-Graphics-Repo](https://github.com/b00t0x/WhateverXe-Graphics) herunterladen und ausführen:
+   ```
+   sudo bash ~/Downloads/uninstall.sh
+   ```
+2. Neu starten.
+3. Dann 0.4.5 wie oben installieren.
+
+**Nach einem macOS-Update:** Läuft die Grafik danach wieder ruckelig, hat das Update das Paket entfernt. Einfach 0.4.5 erneut installieren und neu starten. Bekommt das Anmeldefenster wieder Streifen, `Login-Bild reparieren.command` ausführen.
 
 ### 5. Skripte ausführen
 Im Ordner `Skripte` liegen Doppelklick-Skripte. Beim ersten Mal blockt macOS sie eventuell: Rechtsklick → Öffnen.
