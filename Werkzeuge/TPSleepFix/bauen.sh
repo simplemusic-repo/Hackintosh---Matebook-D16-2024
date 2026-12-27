@@ -6,7 +6,7 @@
 set -e
 cd "$(dirname "$0")"
 : "${SDK:?SDK=/pfad/zu/MacKernelSDK setzen}"; : "${LILU:?LILU=/pfad/zu/Lilu/Lilu setzen}"; LD=${LD:-ld}
-F="-target x86_64-apple-macos10.6 -std=c++17 -O2 -mkernel -fapple-kext -fno-use-cxa-atexit -mllvm -disable-atexit-based-global-dtor-lowering -fno-exceptions -fno-rtti -fno-stack-protector -fno-builtin -fno-asynchronous-unwind-tables -mno-red-zone -nostdinc -DKERNEL -DKERNEL_PRIVATE -DDRIVER_PRIVATE -DAPPLE -DNeXT -D__APPLE__ -D__MACH__ -fno-common -msse3 -mssse3 -I$SDK/Headers -I$LILU -Wno-everything -DPRODUCT_NAME=TPSleepFix -DMODULE_VERSION=1.0.0"
+F="-target x86_64-apple-macos10.6 -std=c++17 -O2 -mkernel -fapple-kext -fno-use-cxa-atexit -mllvm -disable-atexit-based-global-dtor-lowering -fno-exceptions -fno-rtti -fno-stack-protector -fno-builtin -fno-asynchronous-unwind-tables -mno-red-zone -nostdinc -DKERNEL -DKERNEL_PRIVATE -DDRIVER_PRIVATE -DAPPLE -DNeXT -D__APPLE__ -D__MACH__ -fno-common -msse3 -mssse3 -I$SDK/Headers -I$LILU -Wno-everything -DPRODUCT_NAME=TPSleepFix -DMODULE_VERSION=1.1.0"
 mkdir -p o TPSleepFix.kext/Contents/MacOS
 clang++ $F -c TPSleepFix.cpp -o o/a.o
 clang++ $F -c "$LILU/Library/plugin_start.cpp" -o o/p.o

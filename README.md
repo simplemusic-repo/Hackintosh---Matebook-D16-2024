@@ -32,7 +32,7 @@ Die EFI ist fertig: Nach der Installation von macOS musst du nur noch das Paket 
 | Anmeldefenster ohne Grafikfehler | ✅ nach `Login-Bild reparieren.command` |
 | Audio (Lautsprecher, Kopfhörer) | ✅ AppleALC + SimpleHDA |
 | WLAN | ✅ |
-| Bluetooth | ✅ |
+| Bluetooth | ✅ auch nach dem Ruhezustand (TPSleepFix lädt die Firmware neu) |
 | Touchpad inkl. Gesten | ✅ VoodooI2C im Polling-Modus |
 | Tastatur | ✅ |
 | USB | ✅ eigene USB-Map |
@@ -140,7 +140,10 @@ Wichtig für den Ruhezustand: `displaysleep` und `sleep` müssen **gleich** sein
   - `-s0ixhdapm s0ixhdapg=0`: Audio schläft
   - `-s0ixd3 s0ixd3skip=02.0,14.2,16.0,1f.3`: Chip-Funktionen ohne macOS-Treiber schlafen (Grafik, ME, Shared SRAM und Audio ausgenommen)
 - **`SSDT-GPRW`** + ACPI-Umbenennung `GPRW → XGPR`: USB und der USB-C-Anschluss (`XDCI`) dürfen nicht wecken. Ohne das weckt der Ladeanschluss das Notebook am Netzteil fast jede Minute, und nach einigen Stunden bleibt es beim Wiedereinschlafen hängen.
-- **`TPSleepFix.kext`** (eigener, kleiner Lilu-Plugin, Quelltext in `Werkzeuge/TPSleepFix`): VoodooI2C bekommt bei S0ix den Schlafbefehl nicht. TPSleepFix hält deshalb das Touchpad-Polling vor dem Einschlafen an und startet es nach dem Aufwachen wieder. Abschalten mit Boot-Argument `-tpsfoff`.
+- **`TPSleepFix.kext`** 1.1.0 (eigener, kleiner Lilu-Plugin, Quelltext in `Werkzeuge/TPSleepFix`):
+  - VoodooI2C bekommt bei S0ix den Schlafbefehl nicht. TPSleepFix hält deshalb das Touchpad-Polling vor dem Einschlafen an und startet es nach dem Aufwachen wieder.
+  - Der Intel-Bluetooth-Chip verliert im Schlaf seine Firmware. TPSleepFix meldet ihn etwa 3 Sekunden nach dem Aufwachen einmal am USB ab und wieder an, damit `IntelBluetoothFirmware` die Firmware neu lädt. Bluetooth trennt sich dabei kurz.
+  - Boot-Argumente: `-tpsfoff` schaltet TPSleepFix ganz ab, `-tpsfnobt` nur den Bluetooth-Teil.
 
 ### CPU
 - `Cpuid1Data` `E5060700 00008000 00000000 00000000`, `Cpuid1Mask` `FFFFFFFF 0000FF00 00000000 00000000` (Ice-Lake-Kennung plus fester Wert für die Thread-Zahl). **Ohne den Zusatz bleibt der Start hängen** (bei `EXITBS:START` bzw. Apfel ohne Ladebalken).
